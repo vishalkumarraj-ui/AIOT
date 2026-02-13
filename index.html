@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IoT 2.0 Workshop - Interactive Guide 🚀</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .toc {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+        }
+
+        .toc h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .toc ul {
+            list-style: none;
+        }
+
+        .toc li {
+            padding: 8px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .toc li:last-child {
+            border-bottom: none;
+        }
+
+        .toc a {
+            color: #333;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .toc a:hover {
+            color: #667eea;
+            padding-left: 10px;
+        }
+
+        .toc a::before {
+            content: "→";
+            margin-right: 10px;
+            color: #667eea;
+        }
+
+        section {
+            margin-bottom: 50px;
+            scroll-margin-top: 20px;
+        }
+
+        h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        h3 {
+            color: #764ba2;
+            font-size: 1.5em;
+            margin: 25px 0 15px 0;
+        }
+
+        h4 {
+            color: #555;
+            font-size: 1.2em;
+            margin: 20px 0 10px 0;
+        }
+
+        .alert {
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border-left: 5px solid;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .alert-success {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            border-color: #ffc107;
+            color: #856404;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            border-color: #17a2b8;
+            color: #0c5460;
+        }
+
+        .alert::before {
+            font-size: 1.2em;
+            margin-right: 10px;
+        }
+
+        .alert-success::before { content: "✅"; }
+        .alert-warning::before { content: "⚠️"; }
+        .alert-danger::before { content: "🚨"; }
+        .alert-info::before { content: "💡"; }
+
+        .code-block {
+            position: relative;
+            margin: 20px 0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .code-header {
+            background: #2d2d2d;
+            color: white;
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .code-title {
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+
+        .copy-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 6px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85em;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .copy-btn:hover {
+            background: #764ba2;
+            transform: scale(1.05);
+        }
+
+        .copy-btn.copied {
+            background: #28a745;
+        }
+
+        pre {
+            margin: 0;
+            padding: 20px;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        .keyword { color: #569cd6; }
+        .string { color: #ce9178; }
+        .comment { color: #6a9955; font-style: italic; }
+        .function { color: #dcdcaa; }
+        .number { color: #b5cea8; }
+
+        .wiring-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .wiring-table thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .wiring-table th,
+        .wiring-table td {
+            padding: 15px;
+            text-align: left;
+        }
+
+        .wiring-table tbody tr {
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .wiring-table tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        .wiring-table tbody tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .step-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            transition: all 0.3s;
+        }
+
+        .step-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        .checklist {
+            list-style: none;
+            margin: 15px 0;
+        }
+
+        .checklist li {
+            padding: 10px;
+            margin: 5px 0;
+            background: #f8f9fa;
+            border-left: 3px solid #28a745;
+            border-radius: 4px;
+        }
+
+        .checklist li::before {
+            content: "✓";
+            color: #28a745;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .components-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .component-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid #e0e0e0;
+            transition: all 0.3s;
+        }
+
+        .component-card:hover {
+            border-color: #667eea;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .component-icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .troubleshooting-item {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+
+        .troubleshooting-item strong {
+            color: #856404;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .output-example {
+            background: #1e1e1e;
+            color: #0f0;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 20px 0;
+            overflow-x: auto;
+        }
+
+        .footer {
+            background: #2d2d2d;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .footer p {
+            margin: 10px 0;
+            opacity: 0.8;
+        }
+
+        .screenshot {
+            width: 100%;
+            max-width: 800px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            margin: 20px auto;
+            display: block;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .screenshot-caption {
+            text-align: center;
+            font-style: italic;
+            color: #666;
+            margin-top: 10px;
+            font-size: 0.9em;
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            z-index: 1000;
+            transition: width 0.2s;
+        }
+
+        .groq-tutorial-box {
+            background: linear-gradient(135deg, #fff5e6 0%, #ffe6cc 100%);
+            border: 3px solid #ff9800;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .groq-tutorial-box h3 {
+            color: #e65100;
+            margin-top: 0;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .components-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>🚀 IoT 2.0 Workshop - Interactive Guide</h1>
+            <p>Build Your AI-Powered Health Monitor with ESP32 & MAX30102</p>
+        </div>
+
+        <div class="content">
+            <!-- Table of Contents -->
+            <div class="toc">
+                <h2>📋 Table of Contents</h2>
+                <ul>
+                    <li><a href="#prerequisites">Pre-Requisites</a></li>
+                    <li><a href="#libraries">Install Required Libraries</a></li>
+                    <li><a href="#project1">Project 1: Hello Hardware!!</a></li>
+                    <li><a href="#project2">Project 2: Interfacing MAX30102</a></li>
+                    <li><a href="#groq-api">Get Your Groq API Key</a></li>
+                    <li><a href="#project3">Project 3: ESP32 Health Monitor with AI</a></li>
+                    <li><a href="#troubleshooting">Troubleshooting Guide</a></li>
+                </ul>
+            </div>
+
+            <div class="alert alert-info">
+                <strong>🎯 Workshop Objectives:</strong> By the end of this workshop, you'll build a complete AI-powered health monitoring system that measures heart rate, blood oxygen levels (SpO2), and provides intelligent health analysis using cutting-edge AI technology!
+            </div>
+
+            <!-- Prerequisites -->
+            <section id="prerequisites">
+                <h2>1. 📦 Pre-Requisites</h2>
+                <p><strong>Great news!</strong> If you've completed IoT 1.0, you already have most of what you need!</p>
+                
+                <ul class="checklist">
+                    <li>Arduino IDE installed</li>
+                    <li>ESP32 board support installed</li>
+                    <li>ESP32 Driver installation completed</li>
+                </ul>
+
+                <div class="alert alert-success">
+                    <strong>First Time Here?</strong> Don't worry! We'll guide you through each installation step.
+                </div>
+            </section>
+
+            <!-- Libraries Installation -->
+            <section id="libraries">
+                <h2>2. 📚 Install Required Libraries</h2>
+                <p>Let's install the powerful libraries that make our health monitor work!</p>
+
+                <div class="step-card">
+                    <h3><span class="step-number">1</span>Open Library Manager</h3>
+                    <p>In Arduino IDE, navigate to: <strong>Sketch → Include Library → Manage Libraries</strong></p>
+                </div>
+
+                <div class="step-card">
+                    <h3><span class="step-number">2</span>Install These Libraries</h3>
+                    <div class="components-grid">
+                        <div class="component-card">
+                            <div class="component-icon">🫀</div>
+                            <strong>MAX3010x</strong>
+                            <p>SparkFun MAX3010x Pulse Oximeter Library</p>
+                        </div>
+                        <div class="component-card">
+                            <div class="component-icon">📦</div>
+                            <strong>ArduinoJson</strong>
+                            <p>by Benoit Blanchon<br>(For parsing AI responses)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert alert-warning">
+                    <strong>⚠️ Important:</strong> When prompted, always click "Install All" to get all dependencies. This prevents errors later!
+                </div>
+            </section>
+
+            <!-- Project 1 -->
+            <section id="project1">
+                <h2>3. 💡 Project 1: Hello Hardware!!</h2>
+                <p>Welcome to your first hardware project! Just like "Hello World" in programming, we'll make an LED blink. Think of it as saying "Hello" to the hardware world! 👋</p>
+
+                <h3>🤔 What is ESP32?</h3>
+                <p>ESP32 is a powerful microcontroller with Wi-Fi and Bluetooth capabilities. It has an onboard LED connected to GPIO 2 – that's what we'll control today!</p>
+
+                <h3>🎯 Objective</h3>
+                <p>Write a program that turns the onboard LED on and off at regular intervals. This teaches you how to control hardware pins and upload code to your board.</p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-title">💻 hello_hardware.ino</span>
+                        <button class="copy-btn" onclick="copyCode(this, 'code1')">
+                            📋 Copy Code
+                        </button>
+                    </div>
+                    <pre id="code1"><span class="keyword">const</span> <span class="keyword">int</span> LED_PIN = <span class="number">1</span>;
+
+<span class="keyword">void</span> <span class="function">setup</span>() {
+  <span class="function">pinMode</span>(LED_PIN, OUTPUT);
+}
+
+<span class="keyword">void</span> <span class="function">loop</span>() {
+  <span class="function">digitalWrite</span>(LED_PIN, HIGH);  <span class="comment">// Turn LED ON</span>
+  <span class="function">delay</span>(<span class="number">1000</span>);                  <span class="comment">// Wait 1 second</span>
+  <span class="function">digitalWrite</span>(LED_PIN, LOW);   <span class="comment">// Turn LED OFF</span>
+  <span class="function">delay</span>(<span class="number">1000</span>);                  <span class="comment">// Wait 1 second</span>
+}</pre>
+                </div>
+
+                <h3>📤 How to Upload the Code</h3>
+                
+                <div class="step-card">
+                    <h4><span class="step-number">0</span>Connect Your ESP32</h4>
+                    <p>Connect your ESP32 to the laptop using a micro-USB cable.</p>
+                    <div class="alert alert-warning">
+                        <strong>⚠️ Cable Check:</strong> Make sure you're using a data cable, not a charging-only cable! Some cables only provide power without data transfer capability.
+                    </div>
+                </div>
+
+                <div class="step-card">
+                    <h4><span class="step-number">1</span>Select Board and Port</h4>
+                    <p>Click on the drop-down menu at the top and select <strong>"Select other board and port..."</strong></p>
+                    <p>Search for <strong>"ESP32 Dev Module"</strong> and select the correct COM port.</p>
+                </div>
+
+                <div class="step-card">
+                    <h4><span class="step-number">2</span>Upload!</h4>
+                    <p>Click the <strong>Upload</strong> button (→) in Arduino IDE.</p>
+                    <div class="alert alert-info">
+                        <strong>💡 Pro Tip:</strong> If upload fails, try holding the BOOT button on your ESP32 when you see "Connecting..." in the console.
+                    </div>
+                </div>
+
+                <div class="alert alert-success">
+                    <strong>🎉 Success!</strong> Your ESP32's onboard LED should now be blinking every second! You've just programmed your first hardware!
+                </div>
+            </section>
+
+            <!-- Project 2 -->
+            <section id="project2">
+                <h2>4. 🫀 Project 2: Interfacing MAX30102 with ESP32</h2>
+                <p>Now let's connect a real sensor! The MAX30102 can measure your heart rate and blood oxygen levels using light!</p>
+
+                <h3>🔌 Hardware Connections</h3>
+                <div class="alert alert-danger">
+                    <strong>🚨 CRITICAL WARNING:</strong> Use <strong>3.3V</strong>, NOT 5V! Using 5V will permanently damage the MAX30102 sensor!
+                </div>
+
+                <table class="wiring-table">
+                    <thead>
+                        <tr>
+                            <th>MAX30102 Pin</th>
+                            <th>ESP32 Pin</th>
+                            <th>Function</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>VIN</strong></td>
+                            <td><strong>3.3V</strong></td>
+                            <td>Power Supply (⚠️ NOT 5V!)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>GND</strong></td>
+                            <td><strong>GND</strong></td>
+                            <td>Ground</td>
+                        </tr>
+                        <tr>
+                            <td><strong>SCL</strong></td>
+                            <td><strong>GPIO 22</strong></td>
+                            <td>I2C Clock</td>
+                        </tr>
+                        <tr>
+                            <td><strong>SDA</strong></td>
+                            <td><strong>GPIO 21</strong></td>
+                            <td>I2C Data</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="alert alert-warning">
+                    <strong>⚠️ Wiring Tips:</strong>
+                    <ul style="margin-top: 10px;">
+                        <li>Keep wires short (< 10cm) for stable I2C communication</li>
+                        <li>Ensure all connections are solid before powering on</li>
+                        <li>Double-check each connection – especially the power!</li>
+                    </ul>
+                </div>
+
+                <h3>📊 Project 2.1: Raw PPG Signal Visualization</h3>
+                <p>First, let's see the raw signal from the sensor on the Serial Plotter – it's like watching your heartbeat in real-time!</p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-title">💻 raw_ppg_signal.ino</span>
+                        <button class="copy-btn" onclick="copyCode(this, 'code2')">
+                            📋 Copy Code
+                        </button>
+                    </div>
+                    <pre id="code2"><span class="comment">// Visualize your heartbeat!</span>
+<span class="keyword">#include</span> <span class="string">&lt;Wire.h&gt;</span>
+<span class="keyword">#include</span> <span class="string">"MAX30105.h"</span>
+
+MAX30105 particleSensor;
+
+<span class="keyword">void</span> <span class="function">setup</span>() {
+  <span class="function">Serial.begin</span>(<span class="number">9600</span>);
+  <span class="function">Serial.println</span>(<span class="string">"MAX30105 Basic Readings Example"</span>);
+  
+  <span class="comment">// Initialize sensor</span>
+  <span class="keyword">if</span> (particleSensor.<span class="function">begin</span>() == <span class="keyword">false</span>) {
+    <span class="function">Serial.println</span>(<span class="string">"MAX30105 was not found. Please check wiring/power."</span>);
+    <span class="keyword">while</span> (<span class="number">1</span>);
+  }
+  
+  particleSensor.<span class="function">setup</span>(); <span class="comment">// Configure sensor with default settings</span>
+}
+
+<span class="keyword">void</span> <span class="function">loop</span>() {
+  <span class="function">Serial.print</span>(particleSensor.<span class="function">getRed</span>());    <span class="comment">// Red LED values</span>
+  <span class="function">Serial.print</span>(<span class="string">","</span>);
+  <span class="function">Serial.print</span>(particleSensor.<span class="function">getIR</span>());     <span class="comment">// Infrared LED values</span>
+  <span class="function">Serial.println</span>();
+}</pre>
+                </div>
+
+                <div class="step-card">
+                    <h4><span class="step-number">1</span>Upload the Code</h4>
+                    <p>Upload this code to your ESP32.</p>
+                </div>
+
+                <div class="step-card">
+                    <h4><span class="step-number">2</span>Open Serial Plotter</h4>
+                    <p>Go to <strong>Tools → Serial Plotter</strong> and set baud rate to <strong>9600</strong>.</p>
+                </div>
+
+                <div class="step-card">
+                    <h4><span class="step-number">3</span>Place Your Finger!</h4>
+                    <p>Gently place your finger on the sensor (don't press too hard!). You should see a beautiful heartbeat waveform!</p>
+                </div>
+
+                <div class="alert alert-success">
+                    <strong>🎉 Amazing!</strong> You're now visualizing the light absorption changes in your blood as your heart pumps! The peaks represent heartbeats.
+                </div>
+
+                <h3>💓 Project 2.2: Heart Rate & SpO2 Measurement</h3>
+                <p>Now let's calculate actual heart rate and blood oxygen levels from the sensor data!</p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-title">💻 heart_rate_spo2.ino</span>
+                        <button class="copy-btn" onclick="copyCode(this, 'code3')">
+                            📋 Copy Code
+                        </button>
+                    </div>
+                    <pre id="code3"><span class="keyword">#include</span> <span class="string">&lt;Wire.h&gt;</span>
+<span class="keyword">#include</span> <span class="string">"MAX30105.h"</span>
+<span class="keyword">#include</span> <span class="string">"spo2_algorithm.h"</span>
+
+MAX30105 particleSensor;
+
+<span class="keyword">uint32_t</span> irBuffer[<span class="number">100</span>];
+<span class="keyword">uint32_t</span> redBuffer[<span class="number">100</span>];
+<span class="keyword">int32_t</span> bufferLength;
+<span class="keyword">int32_t</span> spo2;
+<span class="keyword">int8_t</span> validSPO2;
+<span class="keyword">int32_t</span> heartRate;
+<span class="keyword">int8_t</span> validHeartRate;
+<span class="keyword">unsigned long</span> lastPrintTime = <span class="number">0</span>;
+
+<span class="keyword">void</span> <span class="function">setup</span>() {
+  <span class="function">Serial.begin</span>(<span class="number">115200</span>);
+  
+  <span class="keyword">if</span> (!particleSensor.<span class="function">begin</span>(Wire, I2C_SPEED_FAST)) {
+    <span class="function">Serial.println</span>(<span class="string">"MAX30105 was not found. Please check wiring/power."</span>);
+    <span class="keyword">while</span> (<span class="number">1</span>);
+  }
+  
+  <span class="function">Serial.println</span>(<span class="string">"Attach sensor to finger with rubber band. Starting..."</span>);
+  
+  <span class="keyword">byte</span> ledBrightness = <span class="number">100</span>;
+  <span class="keyword">byte</span> sampleAverage = <span class="number">4</span>;
+  <span class="keyword">byte</span> ledMode = <span class="number">2</span>;       <span class="comment">// Red + IR</span>
+  <span class="keyword">byte</span> sampleRate = <span class="number">400</span>;
+  <span class="keyword">int</span> pulseWidth = <span class="number">411</span>;
+  <span class="keyword">int</span> adcRange = <span class="number">4096</span>;
+  
+  particleSensor.<span class="function">setup</span>(ledBrightness, sampleAverage, ledMode, 
+                        sampleRate, pulseWidth, adcRange);
+  
+  bufferLength = <span class="number">100</span>;
+  
+  <span class="comment">// Read initial samples</span>
+  <span class="keyword">for</span> (<span class="keyword">byte</span> i = <span class="number">0</span>; i < bufferLength; i++) {
+    <span class="keyword">while</span> (particleSensor.<span class="function">available</span>() == <span class="keyword">false</span>)
+      particleSensor.<span class="function">check</span>();
+    
+    redBuffer[i] = particleSensor.<span class="function">getRed</span>();
+    irBuffer[i] = particleSensor.<span class="function">getIR</span>();
+    particleSensor.<span class="function">nextSample</span>();
+  }
+  
+  <span class="comment">// Calculate initial values</span>
+  <span class="function">maxim_heart_rate_and_oxygen_saturation</span>(
+    irBuffer, bufferLength, redBuffer,
+    &spo2, &validSPO2, &heartRate, &validHeartRate);
+}
+
+<span class="keyword">void</span> <span class="function">loop</span>() {
+  <span class="comment">// Shift buffer</span>
+  <span class="keyword">for</span> (<span class="keyword">byte</span> i = <span class="number">25</span>; i < <span class="number">100</span>; i++) {
+    redBuffer[i - <span class="number">25</span>] = redBuffer[i];
+    irBuffer[i - <span class="number">25</span>] = irBuffer[i];
+  }
+  
+  <span class="comment">// Read new samples</span>
+  <span class="keyword">for</span> (<span class="keyword">byte</span> i = <span class="number">75</span>; i < <span class="number">100</span>; i++) {
+    <span class="keyword">while</span> (particleSensor.<span class="function">available</span>() == <span class="keyword">false</span>)
+      particleSensor.<span class="function">check</span>();
+    
+    redBuffer[i] = particleSensor.<span class="function">getRed</span>();
+    irBuffer[i] = particleSensor.<span class="function">getIR</span>();
+    particleSensor.<span class="function">nextSample</span>();
+    
+    <span class="comment">// Finger detection</span>
+    <span class="keyword">if</span> (irBuffer[i] < <span class="number">50000</span>) {
+      <span class="keyword">if</span> (<span class="function">millis</span>() - lastPrintTime >= <span class="number">2000</span>) {
+        <span class="function">Serial.println</span>(<span class="string">"NO FINGER DETECTED"</span>);
+        lastPrintTime = <span class="function">millis</span>();
+      }
+      <span class="keyword">continue</span>;
+    }
+    
+    <span class="comment">// Print results every 2 seconds</span>
+    <span class="keyword">if</span> (<span class="function">millis</span>() - lastPrintTime >= <span class="number">2000</span>) {
+      <span class="function">Serial.print</span>(<span class="string">"HR = "</span>);
+      <span class="function">Serial.print</span>(heartRate);
+      <span class="function">Serial.print</span>(<span class="string">" bpm, SpO2 = "</span>);
+      <span class="function">Serial.print</span>(spo2);
+      <span class="function">Serial.println</span>(<span class="string">" %"</span>);
+      lastPrintTime = <span class="function">millis</span>();
+    }
+    
+    <span class="function">delay</span>(<span class="number">10</span>);
+  }
+  
+  <span class="comment">// Recalculate values</span>
+  <span class="function">maxim_heart_rate_and_oxygen_saturation</span>(
+    irBuffer, bufferLength, redBuffer,
+    &spo2, &validSPO2, &heartRate, &validHeartRate);
+}</pre>
+                </div>
+
+                <div class="alert alert-info">
+                    <strong>💡 How It Works:</strong> The sensor uses two LEDs (red and infrared) to measure blood oxygen. Oxygenated blood absorbs more infrared light, while deoxygenated blood absorbs more red light. By comparing the two, we can calculate SpO2!
+                </div>
+
+                <div class="output-example">
+Attach sensor to finger with rubber band. Starting...
+HR = 72 bpm, SpO2 = 98 %
+HR = 73 bpm, SpO2 = 98 %
+HR = 71 bpm, SpO2 = 97 %
+                </div>
+            </section>
+
+            <!-- Groq API Key Tutorial Section -->
+            <section id="groq-api">
+                <h2>5. 🔑 Get Your Free Groq API Key</h2>
+                <p>Before building our AI-powered health monitor, we need to get a free API key from Groq. This will allow our ESP32 to communicate with powerful AI models!</p>
+
+                <div class="groq-tutorial-box">
+                    <h3>📝 What You'll Need</h3>
+                    <ul class="checklist">
+                        <li>A Google account (or GitHub / email)</li>
+                        <li>A web browser</li>
+                        <li>5 minutes of your time</li>
+                    </ul>
+                </div>
+
+                <div class="step-card">
+                    <h4><span class="step-number">1</span>Visit the Groq Console</h4>
+                    <p>Open your web browser and go to: <a href="https://console.groq.com" target="_blank" style="color: #667eea; font-weight: bold;">https://console.groq.com</a></p>
+                    <p>You will see the GroqCloud landing page with login options.</p>
+                    <img src="groq_step1.png" alt="GroqCloud Landing Page" class="screenshot">
+                    <p class="screenshot-caption">Figure 1 — The GroqCloud landing page (console.groq.com/home)</p>
+                </div>
+
+                <div class="step-card">
+                    <h4><span class="step-number">2</span>Sign In with Google</h4>
+                    <p>Click on the <strong>"Continue with Google"</strong> button.</p>
+                    <p>You can also sign in via GitHub, SSO, or email.</p>
+                    <div class="alert alert-info">
+                        <strong>💡 Tip:</strong> Using Google is the quickest option for most students!
+                    </div>
+                    <img src="groq_step2.png" alt="Google Sign In" class="screenshot">
+                    <p class="screenshot-caption">Figure 2 — Choose your Google account to sign in</p>
+                </div>
+
+                <div class="step-card">
+                    <h4><span class="step-number">3</span>Explore the GroqCloud Dashboard</h4>
+                    <p>After signing in, you will land on the main GroqCloud Dashboard.</p>
+                    <p>Your <strong>Token Usage</strong> for the last 30 days is shown at the top.</p>
+                    <p>You can access Playground, Docs, and Manage Team from here.</p>
+                    <div class="alert alert-success">
+                        <strong>✅ Good News:</strong> You do NOT need to upgrade to a Dev Plan for basic usage. The free tier is perfect for our workshop!
+                    </div>
+                    <img src="groq_step3.png" alt="GroqCloud Dashboard" class="screenshot">
+                    <p class="screenshot-caption">Figure 3 — The GroqCloud Dashboard after login</p>
+                </div>
+
+                <div class="step-card">
+                    <h4><span class="step-number">4</span>Navigate to API Keys</h4>
+                    <p>Click <strong>"API Keys"</strong> in the top navigation bar (highlighted in orange).</p>
+                    <p>You will be taken to: <code>https://console.groq.com/keys</code></p>
+                    <p>Any previously created keys are listed here.</p>
+                    <img src="groq_step4.png" alt="API Keys Navigation" class="screenshot">
+                    <p class="screenshot-caption">Figure 4 — Click 'API Keys' in the top nav bar</p>
+                </div>
+
+                <div class="step-card">
+                    <h4><span class="step-number">5</span>The API Keys Page</h4>
+                    <p>The API Keys management page lists all your existing keys.</p>
+                    <p>Each entry shows the name, masked secret, creation date, expiry, and 24hr usage.</p>
+                    <p>Click the orange <strong>"+ Create API Key"</strong> button to add a new key.</p>
+                    <img src="groq_step5.png" alt="API Keys Page" class="screenshot">
+                    <p class="screenshot-caption">Figure 5 — The API Keys management page (console.groq.com/keys)</p>
+                </div>
+
+                <div class="step-card">
+                    <h4><span class="step-number">6</span>Fill in the 'Create API Key' Dialog</h4>
+                    <p>A dialog box appears asking for a <strong>Display Name</strong> and <strong>Expiration date</strong>.</p>
+                    <p>Enter a meaningful name such as <code>health_monitor</code> or <code>my_project</code>.</p>
+                    <p>Choose an expiration period — the default is 7 days. You can extend it to 30 days or more.</p>
+                    <p>Click <strong>Submit</strong> when you are ready.</p>
+                    <img src="groq_step6.png" alt="Create API Key Dialog" class="screenshot">
+                    <p class="screenshot-caption">Figure 6 — Filling in the Create API Key dialog</p>
+                </div>
+
+                <div class="step-card">
+                    <h4><span class="step-number">7</span>Copy and Save Your API Key Immediately</h4>
+                    <div class="alert alert-danger">
+                        <strong>🚨 CRITICAL:</strong> The full API key is displayed <strong>ONLY ONCE</strong>. Copy it immediately!
+                    </div>
+                    <p>Click the <strong>Copy</strong> button or manually select and copy the text.</p>
+                    <p>Store it somewhere safe: a password manager, .env file, or secure note.</p>
+                    <p>Click <strong>Done</strong> once you have copied the key.</p>
+                    <img src="groq_step7.png" alt="Copy API Key" class="screenshot">
+                    <p class="screenshot-caption">Figure 7 — Copy the key now — it will NOT be shown again!</p>
+                </div>
+
+                <div class="step-card">
+                    <h4><span class="step-number">8</span>Verify Your Key is Listed</h4>
+                    <p>After clicking Done, you are back on the API Keys page.</p>
+                    <p>Your new key appears in the list with its masked secret (e.g., <code>gsk_...7n2V</code>).</p>
+                    <p>Check the <strong>Expires</strong> column to confirm when the key will stop working.</p>
+                    <p>The <strong>Usage (24HRS)</strong> column shows API calls made today.</p>
+                    <img src="groq_step8.png" alt="Verify API Key" class="screenshot">
+                    <p class="screenshot-caption">Figure 8 — The new 'health monitor' key is now visible in your list</p>
+                </div>
+
+                <div class="alert alert-warning">
+                    <strong>⚠️ IMPORTANT:</strong> Groq will NOT display the full key again after you close the dialog. If you lose it, you must delete the key and create a new one.
+                </div>
+
+                <div class="alert alert-info">
+                    <strong>💡 Tip:</strong> Create one key per project so you can revoke access individually.
+                </div>
+
+                <h3>📋 Quick Reference Summary</h3>
+                <table class="wiring-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Action</th>
+                            <th>Where</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Visit console.groq.com</td>
+                            <td>Browser</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Sign in with Google / GitHub</td>
+                            <td>Login page</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>View the Dashboard</td>
+                            <td>console.groq.com/home</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>Go to API Keys page</td>
+                            <td>console.groq.com/keys</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>Click + Create API Key</td>
+                            <td>API Keys page</td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td>Name the key & set expiry</td>
+                            <td>Create dialog</td>
+                        </tr>
+                        <tr>
+                            <td>7</td>
+                            <td>Copy and save the key NOW</td>
+                            <td>Key reveal dialog</td>
+                        </tr>
+                        <tr>
+                            <td>8</td>
+                            <td>Verify key in the list</td>
+                            <td>API Keys page</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>🔒 Best Practices for API Key Security</h3>
+                <ul class="checklist">
+                    <li><strong>Store keys securely</strong> — Use environment variables or a .env file. Never commit keys to version control.</li>
+                    <li><strong>Rotate keys regularly</strong> — Create a new key every few weeks. Delete old or unused keys promptly.</li>
+                    <li><strong>Use descriptive names</strong> — Name each key after its project (e.g., 'iot-sensor-demo') for easy tracking.</li>
+                    <li><strong>Set sensible expiry dates</strong> — 7–30 days works well for classroom/hackathon projects.</li>
+                    <li><strong>Monitor usage</strong> — Check the Usage (24HRS) column to spot unexpected calls from a leaked key.</li>
+                </ul>
+            </section>
+
+            <!-- Project 3: Main ESP32 Health Monitor -->
+            <section id="project3">
+                <h2>6. 🤖 Project 3: ESP32 Health Monitor with Groq AI</h2>
+                <p>Now for the exciting part! Let's add AI-powered health analysis to our monitor. Your ESP32 will send health data to a powerful AI that provides personalized health insights!</p>
+
+                <h3>🎯 What You'll Build</h3>
+                <div class="components-grid">
+                    <div class="component-card">
+                        <div class="component-icon">💓</div>
+                        <strong>Heart Rate Monitoring</strong>
+                        <p>Real-time BPM measurement</p>
+                    </div>
+                    <div class="component-card">
+                        <div class="component-icon">🫁</div>
+                        <strong>SpO2 Measurement</strong>
+                        <p>Blood oxygen level tracking</p>
+                    </div>
+                    <div class="component-card">
+                        <div class="component-icon">🤖</div>
+                        <strong>AI Analysis</strong>
+                        <p>Intelligent health insights</p>
+                    </div>
+                    <div class="component-card">
+                        <div class="component-icon">📊</div>
+                        <strong>Health Classification</strong>
+                        <p>Automatic status detection</p>
+                    </div>
+                </div>
+
+                <h3>⚙️ Configure Your Code</h3>
+                <p>Now let's configure the complete health monitoring system with your WiFi credentials and API key.</p>
+
+                <div class="alert alert-warning">
+                    <strong>⚠️ Security Note:</strong> Never share your API key publicly or commit it to version control (like GitHub). Keep it secure!
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-title">💻 ESP32_Health_Monitor.ino - Complete Code</span>
+                        <button class="copy-btn" onclick="copyCode(this, 'code4')">
+                            📋 Copy Code
+                        </button>
+                    </div>
+                    <pre id="code4" style="max-height: 600px; overflow-y: auto;"><span class="comment">/*
+ * ESP32 Health Monitor with MAX30102 & Groq AI
+ * Features: Heart Rate, SpO2, AI Analysis, Health Classification
+ * Board: ESP32 Dev Module
+ */</span>
+
+<span class="keyword">#include</span> <span class="string">&lt;Wire.h&gt;</span>
+<span class="keyword">#include</span> <span class="string">&lt;WiFi.h&gt;</span>
+<span class="keyword">#include</span> <span class="string">&lt;HTTPClient.h&gt;</span>
+<span class="keyword">#include</span> <span class="string">&lt;ArduinoJson.h&gt;</span>
+<span class="keyword">#include</span> <span class="string">"MAX30105.h"</span>
+<span class="keyword">#include</span> <span class="string">"spo2_algorithm.h"</span>
+
+<span class="comment">// ==================== CONFIGURATION ====================</span>
+<span class="comment">// WiFi Credentials - CHANGE THESE!</span>
+<span class="keyword">const char*</span> WIFI_SSID = <span class="string">"YOUR_WIFI_NAME"</span>;
+<span class="keyword">const char*</span> WIFI_PASSWORD = <span class="string">"YOUR_WIFI_PASSWORD"</span>;
+
+<span class="comment">// Groq API Configuration - PASTE YOUR API KEY HERE!</span>
+<span class="keyword">const char*</span> GROQ_API_KEY = <span class="string">"gsk_YOUR_API_KEY_HERE"</span>;
+<span class="keyword">const char*</span> GROQ_API_URL = <span class="string">"https://api.groq.com/openai/v1/chat/completions"</span>;
+<span class="keyword">const char*</span> GROQ_MODEL = <span class="string">"llama-3.3-70b-versatile"</span>;
+
+<span class="comment">// Sensor Configuration</span>
+MAX30105 particleSensor;
+
+<span class="comment">// Measurement Parameters</span>
+<span class="keyword">const uint8_t</span> SAMPLE_SIZE = <span class="number">100</span>;
+<span class="keyword">const uint32_t</span> MEASUREMENT_INTERVAL = <span class="number">60000</span>;  <span class="comment">// 60 seconds</span>
+<span class="keyword">const uint16_t</span> VALID_HR_MIN = <span class="number">40</span>;
+<span class="keyword">const uint16_t</span> VALID_HR_MAX = <span class="number">200</span>;
+<span class="keyword">const uint8_t</span> VALID_SPO2_MIN = <span class="number">70</span>;
+<span class="keyword">const uint8_t</span> VALID_SPO2_MAX = <span class="number">100</span>;
+
+<span class="comment">// Storage Arrays</span>
+<span class="keyword">uint32_t</span> irBuffer[SAMPLE_SIZE];
+<span class="keyword">uint32_t</span> redBuffer[SAMPLE_SIZE];
+<span class="keyword">int32_t</span> heartRate;
+<span class="keyword">int8_t</span> validHeartRate;
+<span class="keyword">int32_t</span> spo2;
+<span class="keyword">int8_t</span> validSPO2;
+
+<span class="comment">// Timing Variables</span>
+<span class="keyword">unsigned long</span> lastMeasurement = <span class="number">0</span>;
+<span class="keyword">unsigned long</span> lastAIAnalysis = <span class="number">0</span>;
+
+<span class="comment">// Health Status</span>
+String currentStatus = <span class="string">"INITIALIZING"</span>;
+<span class="keyword">int</span> consecutiveErrors = <span class="number">0</span>;
+<span class="keyword">const int</span> MAX_ERRORS = <span class="number">3</span>;
+
+<span class="comment">// ==================== SETUP ====================</span>
+<span class="keyword">void</span> <span class="function">setup</span>() {
+  <span class="function">Serial.begin</span>(<span class="number">115200</span>);
+  <span class="function">delay</span>(<span class="number">1000</span>);
+  
+  <span class="function">printHeader</span>();
+  
+  <span class="comment">// Initialize I2C</span>
+  Wire.<span class="function">begin</span>();
+  
+  <span class="comment">// Initialize Sensor</span>
+  <span class="keyword">if</span> (!<span class="function">initializeSensor</span>()) {
+    <span class="function">Serial.println</span>(<span class="string">"❌ FATAL: Sensor initialization failed!"</span>);
+    <span class="function">Serial.println</span>(<span class="string">"⚠️  Check wiring: SDA->21, SCL->22, VIN->3.3V, GND->GND"</span>);
+    <span class="keyword">while</span> (<span class="number">1</span>) {
+      <span class="function">delay</span>(<span class="number">1000</span>);
+    }
+  }
+  
+  <span class="comment">// Connect to WiFi</span>
+  <span class="function">connectToWiFi</span>();
+  
+  <span class="function">Serial.println</span>(<span class="string">"\n✅ System Ready - Place finger on sensor"</span>);
+  <span class="function">Serial.println</span>(<span class="string">"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"</span>);
+}
+
+<span class="comment">// ==================== MAIN LOOP ====================</span>
+<span class="keyword">void</span> <span class="function">loop</span>() {
+  <span class="keyword">unsigned long</span> currentMillis = <span class="function">millis</span>();
+  
+  <span class="comment">// Read sensor data</span>
+  <span class="keyword">if</span> (<span class="function">readSensorData</span>()) {
+    <span class="comment">// Display current readings</span>
+    <span class="function">displayReadings</span>();
+    
+    <span class="comment">// Perform AI analysis every minute</span>
+    <span class="keyword">if</span> (currentMillis - lastAIAnalysis >= MEASUREMENT_INTERVAL || lastAIAnalysis == <span class="number">0</span>) {
+      <span class="function">performAIAnalysis</span>();
+      lastAIAnalysis = currentMillis;
+    }
+    
+    consecutiveErrors = <span class="number">0</span>;
+  } <span class="keyword">else</span> {
+    <span class="function">handleSensorError</span>();
+  }
+  
+  <span class="comment">// Check WiFi connection</span>
+  <span class="keyword">if</span> (WiFi.<span class="function">status</span>() != WL_CONNECTED && currentMillis % <span class="number">30000</span> == <span class="number">0</span>) {
+    <span class="function">Serial.println</span>(<span class="string">"⚠️  WiFi disconnected, reconnecting..."</span>);
+    <span class="function">connectToWiFi</span>();
+  }
+  
+  <span class="function">delay</span>(<span class="number">1000</span>);
+}
+
+<span class="comment">// ==================== SENSOR FUNCTIONS ====================</span>
+<span class="keyword">bool</span> <span class="function">initializeSensor</span>() {
+  <span class="function">Serial.println</span>(<span class="string">"🔧 Initializing MAX30102 sensor..."</span>);
+  
+  <span class="keyword">if</span> (!particleSensor.<span class="function">begin</span>(Wire, I2C_SPEED_FAST)) {
+    <span class="keyword">return false</span>;
+  }
+  
+  <span class="keyword">byte</span> ledBrightness = <span class="number">60</span>;
+  <span class="keyword">byte</span> sampleAverage = <span class="number">4</span>;
+  <span class="keyword">byte</span> ledMode = <span class="number">2</span>;
+  <span class="keyword">byte</span> sampleRate = <span class="number">100</span>;
+  <span class="keyword">int</span> pulseWidth = <span class="number">411</span>;
+  <span class="keyword">int</span> adcRange = <span class="number">4096</span>;
+  
+  particleSensor.<span class="function">setup</span>(ledBrightness, sampleAverage, ledMode, sampleRate, pulseWidth, adcRange);
+  particleSensor.<span class="function">setPulseAmplitudeRed</span>(<span class="number">0x0A</span>);
+  particleSensor.<span class="function">setPulseAmplitudeGreen</span>(<span class="number">0</span>);
+  
+  <span class="function">Serial.println</span>(<span class="string">"✅ Sensor initialized successfully"</span>);
+  <span class="keyword">return true</span>;
+}
+
+<span class="keyword">bool</span> <span class="function">readSensorData</span>() {
+  <span class="keyword">for</span> (<span class="keyword">byte</span> i = <span class="number">0</span>; i < SAMPLE_SIZE; i++) {
+    <span class="keyword">while</span> (particleSensor.<span class="function">available</span>() == <span class="keyword">false</span>) {
+      particleSensor.<span class="function">check</span>();
+    }
+    
+    redBuffer[i] = particleSensor.<span class="function">getRed</span>();
+    irBuffer[i] = particleSensor.<span class="function">getIR</span>();
+    particleSensor.<span class="function">nextSample</span>();
+    
+    <span class="keyword">if</span> (irBuffer[i] < <span class="number">50000</span>) {
+      <span class="function">Serial.println</span>(<span class="string">"⚠️  No finger detected - Place finger firmly on sensor"</span>);
+      <span class="function">delay</span>(<span class="number">1000</span>);
+      <span class="keyword">return false</span>;
+    }
+  }
+  
+  <span class="function">maxim_heart_rate_and_oxygen_saturation</span>(
+    irBuffer, SAMPLE_SIZE, redBuffer, 
+    &spo2, &validSPO2, &heartRate, &validHeartRate
+  );
+  
+  <span class="keyword">return</span> <span class="function">isValidReading</span>();
+}
+
+<span class="keyword">bool</span> <span class="function">isValidReading</span>() {
+  <span class="keyword">if</span> (validHeartRate == <span class="number">0</span> || validSPO2 == <span class="number">0</span>) <span class="keyword">return false</span>;
+  <span class="keyword">if</span> (heartRate < VALID_HR_MIN || heartRate > VALID_HR_MAX) <span class="keyword">return false</span>;
+  <span class="keyword">if</span> (spo2 < VALID_SPO2_MIN || spo2 > VALID_SPO2_MAX) <span class="keyword">return false</span>;
+  <span class="keyword">return true</span>;
+}
+
+<span class="keyword">void</span> <span class="function">handleSensorError</span>() {
+  consecutiveErrors++;
+  <span class="function">Serial.printf</span>(<span class="string">"⚠️  Measurement error (%d/%d)\n"</span>, consecutiveErrors, MAX_ERRORS);
+  
+  <span class="keyword">if</span> (consecutiveErrors >= MAX_ERRORS) {
+    <span class="function">Serial.println</span>(<span class="string">"❌ Multiple errors detected - Check sensor placement"</span>);
+    currentStatus = <span class="string">"ERROR"</span>;
+    <span class="function">delay</span>(<span class="number">5000</span>);
+    consecutiveErrors = <span class="number">0</span>;
+  }
+}
+
+<span class="comment">// ==================== DISPLAY FUNCTIONS ====================</span>
+<span class="keyword">void</span> <span class="function">printHeader</span>() {
+  <span class="function">Serial.println</span>(<span class="string">"\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"</span>);
+  <span class="function">Serial.println</span>(<span class="string">"       ESP32 AI HEALTH MONITORING SYSTEM"</span>);
+  <span class="function">Serial.println</span>(<span class="string">"       MAX30102 Sensor + Groq AI Assistant"</span>);
+  <span class="function">Serial.println</span>(<span class="string">"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"</span>);
+}
+
+<span class="keyword">void</span> <span class="function">displayReadings</span>() {
+  <span class="function">Serial.println</span>(<span class="string">"\n┌─────────── CURRENT READINGS ───────────┐"</span>);
+  <span class="function">Serial.printf</span>(<span class="string">"│ ❤️  Heart Rate: %3d BPM              │\n"</span>, heartRate);
+  <span class="function">Serial.printf</span>(<span class="string">"│ 🫁 SpO2:        %3d%%                 │\n"</span>, spo2);
+  <span class="function">Serial.printf</span>(<span class="string">"│ 📊 Status:      %-20s │\n"</span>, <span class="function">classifyHealth</span>().<span class="function">c_str</span>());
+  <span class="function">Serial.println</span>(<span class="string">"└────────────────────────────────────────┘"</span>);
+}
+
+String <span class="function">classifyHealth</span>() {
+  <span class="keyword">if</span> (spo2 < <span class="number">90</span> || heartRate < <span class="number">50</span> || heartRate > <span class="number">150</span>) {
+    currentStatus = <span class="string">"🔴 CRITICAL"</span>;
+    <span class="keyword">return</span> currentStatus;
+  }
+  <span class="keyword">if</span> (spo2 < <span class="number">95</span> || heartRate < <span class="number">60</span> || heartRate > <span class="number">130</span>) {
+    currentStatus = <span class="string">"🟡 WARNING"</span>;
+    <span class="keyword">return</span> currentStatus;
+  }
+  currentStatus = <span class="string">"🟢 NORMAL"</span>;
+  <span class="keyword">return</span> currentStatus;
+}
+
+<span class="comment">// ==================== WIFI FUNCTIONS ====================</span>
+<span class="keyword">void</span> <span class="function">connectToWiFi</span>() {
+  <span class="function">Serial.print</span>(<span class="string">"📡 Connecting to WiFi"</span>);
+  WiFi.<span class="function">begin</span>(WIFI_SSID, WIFI_PASSWORD);
+  
+  <span class="keyword">int</span> attempts = <span class="number">0</span>;
+  <span class="keyword">while</span> (WiFi.<span class="function">status</span>() != WL_CONNECTED && attempts < <span class="number">20</span>) {
+    <span class="function">delay</span>(<span class="number">500</span>);
+    <span class="function">Serial.print</span>(<span class="string">"."</span>);
+    attempts++;
+  }
+  
+  <span class="keyword">if</span> (WiFi.<span class="function">status</span>() == WL_CONNECTED) {
+    <span class="function">Serial.println</span>(<span class="string">"\n✅ WiFi connected!"</span>);
+    <span class="function">Serial.print</span>(<span class="string">"📍 IP Address: "</span>);
+    <span class="function">Serial.println</span>(WiFi.<span class="function">localIP</span>());
+  } <span class="keyword">else</span> {
+    <span class="function">Serial.println</span>(<span class="string">"\n❌ WiFi connection failed - AI features disabled"</span>);
+  }
+}
+
+<span class="comment">// ==================== AI FUNCTIONS ====================</span>
+<span class="keyword">void</span> <span class="function">performAIAnalysis</span>() {
+  <span class="keyword">if</span> (WiFi.<span class="function">status</span>() != WL_CONNECTED) {
+    <span class="function">Serial.println</span>(<span class="string">"⚠️  No WiFi - Skipping AI analysis"</span>);
+    <span class="keyword">return</span>;
+  }
+  
+  <span class="function">Serial.println</span>(<span class="string">"\n🤖 Requesting AI Analysis..."</span>);
+  
+  String response = <span class="function">getGroqAnalysis</span>();
+  
+  <span class="keyword">if</span> (response.<span class="function">length</span>() > <span class="number">0</span>) {
+    <span class="function">displayAIAnalysis</span>(response);
+  } <span class="keyword">else</span> {
+    <span class="function">Serial.println</span>(<span class="string">"❌ AI analysis failed"</span>);
+  }
+}
+
+String <span class="function">getGroqAnalysis</span>() {
+  HTTPClient http;
+  http.<span class="function">begin</span>(GROQ_API_URL);
+  http.<span class="function">addHeader</span>(<span class="string">"Content-Type"</span>, <span class="string">"application/json"</span>);
+  http.<span class="function">addHeader</span>(<span class="string">"Authorization"</span>, String(<span class="string">"Bearer "</span>) + GROQ_API_KEY);
+  http.<span class="function">setTimeout</span>(<span class="number">15000</span>);
+  
+  String prompt = <span class="function">createAIPrompt</span>();
+  
+  StaticJsonDocument<<span class="number">2048</span>> doc;
+  doc[<span class="string">"model"</span>] = GROQ_MODEL;
+  doc[<span class="string">"temperature"</span>] = <span class="number">0.7</span>;
+  doc[<span class="string">"max_tokens"</span>] = <span class="number">400</span>;
+  
+  JsonArray messages = doc.<span class="function">createNestedArray</span>(<span class="string">"messages"</span>);
+  
+  JsonObject systemMsg = messages.<span class="function">createNestedObject</span>();
+  systemMsg[<span class="string">"role"</span>] = <span class="string">"system"</span>;
+  systemMsg[<span class="string">"content"</span>] = <span class="string">"You are Dr. AI, a compassionate medical AI assistant. Analyze vital signs and provide clear, concise health advice in 3-4 sentences."</span>;
+  
+  JsonObject userMsg = messages.<span class="function">createNestedObject</span>();
+  userMsg[<span class="string">"role"</span>] = <span class="string">"user"</span>;
+  userMsg[<span class="string">"content"</span>] = prompt;
+  
+  String payload;
+  <span class="function">serializeJson</span>(doc, payload);
+  
+  <span class="keyword">int</span> httpCode = http.<span class="function">POST</span>(payload);
+  String response = <span class="string">""</span>;
+  
+  <span class="keyword">if</span> (httpCode == <span class="number">200</span>) {
+    String jsonResponse = http.<span class="function">getString</span>();
+    
+    StaticJsonDocument<<span class="number">4096</span>> responseDoc;
+    DeserializationError error = <span class="function">deserializeJson</span>(responseDoc, jsonResponse);
+    
+    <span class="keyword">if</span> (!error) {
+      response = responseDoc[<span class="string">"choices"</span>][<span class="number">0</span>][<span class="string">"message"</span>][<span class="string">"content"</span>].<span class="function">as</span><String>();
+    }
+  }
+  
+  http.<span class="function">end</span>();
+  <span class="keyword">return</span> response;
+}
+
+String <span class="function">createAIPrompt</span>() {
+  String prompt = <span class="string">"VITAL SIGNS REPORT:\n"</span>;
+  prompt += <span class="string">"━━━━━━━━━━━━━━━━━━\n"</span>;
+  prompt += <span class="string">"Heart Rate: "</span> + String(heartRate) + <span class="string">" BPM\n"</span>;
+  prompt += <span class="string">"Blood Oxygen (SpO2): "</span> + String(spo2) + <span class="string">"%\n"</span>;
+  prompt += <span class="string">"Status: "</span> + currentStatus + <span class="string">"\n"</span>;
+  prompt += <span class="string">"━━━━━━━━━━━━━━━━━━\n\n"</span>;
+  prompt += <span class="string">"Please analyze these vital signs and provide:\n"</span>;
+  prompt += <span class="string">"1. Brief assessment (1 sentence)\n"</span>;
+  prompt += <span class="string">"2. What this means for health (1 sentence)\n"</span>;
+  prompt += <span class="string">"3. Specific actionable advice (1-2 sentences)\n"</span>;
+  prompt += <span class="string">"Keep response under 80 words total."</span>;
+  
+  <span class="keyword">return</span> prompt;
+}
+
+<span class="keyword">void</span> <span class="function">displayAIAnalysis</span>(String analysis) {
+  <span class="function">Serial.println</span>(<span class="string">"\n╔════════════════════════════════════════════════════════╗"</span>);
+  <span class="function">Serial.println</span>(<span class="string">"║              🩺 DR. AI ANALYSIS                        ║"</span>);
+  <span class="function">Serial.println</span>(<span class="string">"╠════════════════════════════════════════════════════════╣"</span>);
+  
+  <span class="keyword">int</span> lineWidth = <span class="number">54</span>;
+  <span class="keyword">int</span> pos = <span class="number">0</span>;
+  
+  <span class="keyword">while</span> (pos < analysis.<span class="function">length</span>()) {
+    String line = analysis.<span class="function">substring</span>(pos, <span class="function">min</span>(pos + lineWidth, (<span class="keyword">int</span>)analysis.<span class="function">length</span>()));
+    
+    <span class="keyword">if</span> (pos + lineWidth < analysis.<span class="function">length</span>()) {
+      <span class="keyword">int</span> lastSpace = line.<span class="function">lastIndexOf</span>(<span class="string">' '</span>);
+      <span class="keyword">if</span> (lastSpace > <span class="number">0</span>) {
+        line = line.<span class="function">substring</span>(<span class="number">0</span>, lastSpace);
+      }
+    }
+    
+    <span class="keyword">while</span> (line.<span class="function">length</span>() < lineWidth) {
+      line += <span class="string">" "</span>;
+    }
+    
+    <span class="function">Serial.println</span>(<span class="string">"║ "</span> + line + <span class="string">" ║"</span>);
+    pos += line.<span class="function">length</span>();
+    
+    <span class="keyword">if</span> (pos < analysis.<span class="function">length</span>() && analysis.<span class="function">charAt</span>(pos) == <span class="string">' '</span>) {
+      pos++;
+    }
+  }
+  
+  <span class="function">Serial.println</span>(<span class="string">"╚════════════════════════════════════════════════════════╝"</span>);
+  <span class="function">Serial.println</span>(<span class="string">"\n⏰ Next analysis in 60 seconds...\n"</span>);
+}
+
+<span class="comment">// ==================== END ====================</span></pre>
+                </div>
+
+                <h3>🔧 Configuration Steps</h3>
+                
+                <div class="step-card">
+                    <h4><span class="step-number">1</span>Update WiFi Credentials</h4>
+                    <p>Find these lines near the top of the code and replace with your WiFi details:</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-title">WiFi Settings</span>
+                            <button class="copy-btn" onclick="copyCode(this, 'code5')">
+                                📋 Copy
+                            </button>
+                        </div>
+                        <pre id="code5"><span class="keyword">const char*</span> WIFI_SSID = <span class="string">"YourWiFiName"</span>;
+<span class="keyword">const char*</span> WIFI_PASSWORD = <span class="string">"YourWiFiPassword"</span>;</pre>
+                    </div>
+                    <div class="alert alert-warning">
+                        <strong>⚠️ Important:</strong> Make sure you're using a <strong>2.4 GHz WiFi network</strong>. ESP32 does not support 5 GHz networks!
+                    </div>
+                </div>
+
+                <div class="step-card">
+                    <h4><span class="step-number">2</span>Add Your Groq API Key</h4>
+                    <p>Paste your Groq API key that you copied earlier:</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-title">API Configuration</span>
+                            <button class="copy-btn" onclick="copyCode(this, 'code6')">
+                                📋 Copy
+                            </button>
+                        </div>
+                        <pre id="code6"><span class="keyword">const char*</span> GROQ_API_KEY = <span class="string">"gsk_YourActualAPIKeyHere"</span>;</pre>
+                    </div>
+                </div>
+
+                <h3>📤 Upload and Test</h3>
+                
+                <div class="step-card">
+                    <h4><span class="step-number">1</span>Select Board Settings</h4>
+                    <p>Go to <strong>Tools</strong> menu and configure:</p>
+                    <ul style="margin-top: 10px;">
+                        <li><strong>Board:</strong> "ESP32 Dev Module"</li>
+                        <li><strong>Upload Speed:</strong> 115200</li>
+                        <li><strong>Port:</strong> Select your ESP32's COM port</li>
+                    </ul>
+                </div>
+
+                <div class="step-card">
+                    <h4><span class="step-number">2</span>Upload the Code</h4>
+                    <p>Click the <strong>Upload</strong> button and wait for "Hard resetting via RTS pin..."</p>
+                    <div class="alert alert-info">
+                        <strong>💡 Tip:</strong> If upload fails, hold the BOOT button when you see "Connecting..."
+                    </div>
+                </div>
+
+                <div class="step-card">
+                    <h4><span class="step-number">3</span>Open Serial Monitor</h4>
+                    <p>Go to <strong>Tools → Serial Monitor</strong> and set baud rate to <strong>115200</strong></p>
+                </div>
+
+                <div class="step-card">
+                    <h4><span class="step-number">4</span>Place Your Finger</h4>
+                    <p>Gently place your finger on the MAX30102 sensor and wait for measurements!</p>
+                    <div class="alert alert-success">
+                        <strong>✨ Magic Happening:</strong> Your ESP32 is now:
+                        <ul style="margin-top: 10px;">
+                            <li>Measuring your heart rate and SpO2</li>
+                            <li>Classifying your health status</li>
+                            <li>Sending data to AI for analysis every 60 seconds</li>
+                            <li>Providing personalized health insights!</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>📺 Expected Output</h3>
+                <div class="output-example">
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       ESP32 AI HEALTH MONITORING SYSTEM
+       MAX30102 Sensor + Groq AI Assistant
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔧 Initializing MAX30102 sensor...
+✅ Sensor initialized successfully
+📡 Connecting to WiFi.....
+✅ WiFi connected!
+📍 IP Address: 192.168.1.100
+
+✅ System Ready - Place finger on sensor
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+┌─────────── CURRENT READINGS ───────────┐
+│ ❤️  Heart Rate:  72 BPM              │
+│ 🫁 SpO2:         98%                 │
+│ 📊 Status:      🟢 NORMAL            │
+└────────────────────────────────────────┘
+
+🤖 Requesting AI Analysis...
+
+╔════════════════════════════════════════════════════════╗
+║              🩺 DR. AI ANALYSIS                        ║
+╠════════════════════════════════════════════════════════╣
+║ Your vital signs are excellent! A heart rate of 72    ║
+║ BPM and SpO2 of 98% indicate healthy cardiovascular   ║
+║ function. Continue maintaining a balanced diet,        ║
+║ regular exercise, and adequate sleep. Stay hydrated!  ║
+╚════════════════════════════════════════════════════════╝
+
+⏰ Next analysis in 60 seconds...
+                </div>
+
+                <h3>⚙️ Optional Customization</h3>
+                <p>Want to customize your health monitor? Here are some parameters you can adjust:</p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-title">Measurement Interval</span>
+                        <button class="copy-btn" onclick="copyCode(this, 'code7')">
+                            📋 Copy
+                        </button>
+                    </div>
+                    <pre id="code7"><span class="comment">// How often to get AI analysis</span>
+<span class="keyword">const uint32_t</span> MEASUREMENT_INTERVAL = <span class="number">60000</span>;  <span class="comment">// 60 seconds (change as needed)</span></pre>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-title">Health Thresholds</span>
+                        <button class="copy-btn" onclick="copyCode(this, 'code8')">
+                            📋 Copy
+                        </button>
+                    </div>
+                    <pre id="code8"><span class="comment">// Adjust health classification thresholds</span>
+<span class="keyword">const uint16_t</span> VALID_HR_MIN = <span class="number">40</span>;      <span class="comment">// Minimum heart rate</span>
+<span class="keyword">const uint16_t</span> VALID_HR_MAX = <span class="number">200</span>;     <span class="comment">// Maximum heart rate</span>
+<span class="keyword">const uint8_t</span> VALID_SPO2_MIN = <span class="number">70</span>;     <span class="comment">// Minimum SpO2</span>
+<span class="keyword">const uint8_t</span> VALID_SPO2_MAX = <span class="number">100</span>;    <span class="comment">// Maximum SpO2</span></pre>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-title">AI Model Selection</span>
+                        <button class="copy-btn" onclick="copyCode(this, 'code9')">
+                            📋 Copy
+                        </button>
+                    </div>
+                    <pre id="code9"><span class="comment">// Choose different AI models for different speeds/quality</span>
+<span class="keyword">const char*</span> GROQ_MODEL = <span class="string">"llama-3.3-70b-versatile"</span>;  <span class="comment">// Fast & smart (recommended)</span>
+<span class="comment">// "mixtral-8x7b-32768"     // Very fast, good quality</span>
+<span class="comment">// "llama-3.1-8b-instant"   // Ultra-fast, shorter responses</span></pre>
+                </div>
+            </section>
+
+            <!-- Troubleshooting -->
+            <section id="troubleshooting">
+                <h2>7. 🔧 Troubleshooting Guide</h2>
+                <p>Don't worry if something doesn't work right away! Here are solutions to common issues:</p>
+
+                <div class="troubleshooting-item">
+                    <strong>❌ "Sensor initialization failed"</strong>
+                    <ol style="margin-top: 10px;">
+                        <li>Check wiring (especially VIN → 3.3V, NOT 5V!)</li>
+                        <li>Try different jumper wires</li>
+                        <li>Verify sensor LED lights up when powered</li>
+                        <li>Make sure connections are solid</li>
+                    </ol>
+                </div>
+
+                <div class="troubleshooting-item">
+                    <strong>⚠️ "No finger detected"</strong>
+                    <ol style="margin-top: 10px;">
+                        <li>Place finger firmly but gently on sensor</li>
+                        <li>Ensure finger covers both LEDs completely</li>
+                        <li>Clean sensor surface with soft cloth</li>
+                        <li>Don't press too hard (restricts blood flow)</li>
+                        <li>Try index or middle finger instead of thumb</li>
+                    </ol>
+                </div>
+
+                <div class="troubleshooting-item">
+                    <strong>📡 "WiFi connection failed"</strong>
+                    <ol style="margin-top: 10px;">
+                        <li>Double-check SSID and password (case-sensitive!)</li>
+                        <li>Ensure you're using 2.4 GHz WiFi (ESP32 doesn't support 5 GHz)</li>
+                        <li>Move closer to router</li>
+                        <li>Check if MAC filtering is enabled on router</li>
+                        <li>Try restarting your router</li>
+                    </ol>
+                </div>
+
+                <div class="troubleshooting-item">
+                    <strong>🔑 "HTTP error: 401"</strong>
+                    <ol style="margin-top: 10px;">
+                        <li>Verify Groq API key is correct</li>
+                        <li>Check for extra spaces in API key</li>
+                        <li>Ensure API key is active at console.groq.com</li>
+                        <li>Check if API key has expired</li>
+                        <li>Try creating a new API key</li>
+                    </ol>
+                </div>
+
+                <div class="troubleshooting-item">
+                    <strong>📊 "Erratic readings"</strong>
+                    <ol style="margin-top: 10px;">
+                        <li>Keep finger still during measurement</li>
+                        <li>Wait 5–10 seconds for readings to stabilize</li>
+                        <li>Ensure good finger contact with sensor</li>
+                        <li>Reduce ambient light (bright lights can interfere)</li>
+                        <li>Rest arm on table, keep hand relaxed</li>
+                    </ol>
+                </div>
+
+                <div class="troubleshooting-item">
+                    <strong>⚡ "Upload failed"</strong>
+                    <ol style="margin-top: 10px;">
+                        <li>Check USB cable (use data cable, not charging-only)</li>
+                        <li>Hold BOOT button when "Connecting..." appears</li>
+                        <li>Try a different USB port</li>
+                        <li>Check if correct COM port is selected</li>
+                        <li>Reinstall ESP32 drivers if needed</li>
+                    </ol>
+                </div>
+
+                <h3>📋 Quick Error Code Reference</h3>
+                <table class="wiring-table">
+                    <thead>
+                        <tr>
+                            <th>Error Code</th>
+                            <th>Meaning</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>401</strong></td>
+                            <td>Invalid API key</td>
+                            <td>Check/regenerate Groq API key</td>
+                        </tr>
+                        <tr>
+                            <td><strong>429</strong></td>
+                            <td>Rate limit exceeded</td>
+                            <td>Wait 1 minute and retry</td>
+                        </tr>
+                        <tr>
+                            <td><strong>500</strong></td>
+                            <td>Groq server error</td>
+                            <td>Retry the request</td>
+                        </tr>
+                        <tr>
+                            <td><strong>-1</strong></td>
+                            <td>Network timeout</td>
+                            <td>Check WiFi connection</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>💡 Usage Tips for Best Results</h3>
+                <ul class="checklist">
+                    <li><strong>Finger Placement:</strong> Use index or middle finger, not thumb (thumb has thicker skin)</li>
+                    <li><strong>Positioning:</strong> Rest arm on table with hand relaxed</li>
+                    <li><strong>Timing:</strong> Take readings when calm and rested, not right after exercise</li>
+                    <li><strong>Consistency:</strong> Measure at same time daily for accurate trends</li>
+                    <li><strong>Patience:</strong> Wait 10–15 seconds for readings to stabilize</li>
+                    <li><strong>Environment:</strong> Avoid bright lights directly on sensor</li>
+                </ul>
+
+                <div class="alert alert-danger">
+                    <strong>🚨 SAFETY DISCLAIMER</strong>
+                    <ul style="margin-top: 10px;">
+                        <li>This device is for <strong>educational purposes only</strong></li>
+                        <li>NOT a medical device – do not use for diagnosis</li>
+                        <li>Always consult healthcare professionals for medical advice</li>
+                        <li>Do not rely on this device for critical health decisions</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Congratulations Section -->
+            <section>
+                <h2>🎉 Congratulations!</h2>
+                <div class="alert alert-success">
+                    <strong>You've Successfully Built an AI-Powered Health Monitor!</strong>
+                    <p style="margin-top: 10px;">You've learned how to:</p>
+                    <ul style="margin-top: 10px;">
+                        <li>Program ESP32 microcontroller</li>
+                        <li>Interface with I2C sensors</li>
+                        <li>Process biological signals (PPG)</li>
+                        <li>Connect to WiFi networks</li>
+                        <li>Make API calls to AI services</li>
+                        <li>Parse JSON data</li>
+                        <li>Build a complete IoT health monitoring system!</li>
+                    </ul>
+                </div>
+
+                <h3>🚀 Next Steps & Ideas</h3>
+                <div class="components-grid">
+                    <div class="component-card">
+                        <div class="component-icon">📊</div>
+                        <strong>Data Logging</strong>
+                        <p>Store readings in cloud database</p>
+                    </div>
+                    <div class="component-card">
+                        <div class="component-icon">🔔</div>
+                        <strong>Alerts System</strong>
+                        <p>Send notifications for abnormal readings</p>
+                    </div>
+                    <div class="component-card">
+                        <div class="component-icon">📈</div>
+                        <strong>Trend Analysis</strong>
+                        <p>Visualize health data over time</p>
+                    </div>
+                    <div class="component-card">
+                        <div class="component-icon">🌐</div>
+                        <strong>Web Dashboard</strong>
+                        <p>Create a web interface for monitoring</p>
+                    </div>
+                </div>
+
+                <div class="alert alert-info">
+                    <strong>💡 Share Your Project!</strong>
+                    <p style="margin-top: 10px;">Tag us on social media with your working health monitor! We'd love to see what you've built.</p>
+                </div>
+            </section>
+        </div>
+
+        <div class="footer">
+            <h3>🎓 ESP32 Health Monitor Workshop</h3>
+            <p>MAX30102 Sensor + Groq AI Integration</p>
+            <p>Free to use, modify, and distribute</p>
+            <p>Created for makers and health enthusiasts</p>
+            <p style="margin-top: 20px;">📧 Questions? Reach out to your workshop instructor!</p>
+        </div>
+    </div>
+
+    <script>
+        // Copy code functionality
+        function copyCode(button, codeId) {
+            const code = document.getElementById(codeId).innerText;
+            navigator.clipboard.writeText(code).then(() => {
+                const originalText = button.innerHTML;
+                button.innerHTML = '✅ Copied!';
+                button.classList.add('copied');
+                
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                    button.classList.remove('copied');
+                }, 2000);
+            });
+        }
+
+        // Progress bar
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
